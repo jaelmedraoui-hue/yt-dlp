@@ -19,7 +19,7 @@ Read STYLE_GUIDE.md and PRODUCTION_PLAN.md once per session. Don't re-read engin
 ## Milestones
 - **M0 doctor**: `bash "$ST/scripts/doctor.sh"` checks claude, node, ffmpeg, uv, Kokoro, ASR model, HyperFrames, the browser, then makes a 10 s voice test and a 2 s render test. Run it once per machine; skip it when `output/doctor.ok` is newer than the scripts.
 - **M1 library**: 2D engine `scripts/engine.py` (character `char`, 12 faces, poses, walk, props, sets, `Cam`/`camk`/`shake`), 3D library `scripts/studio3d/studio3d.js` (`drawHero` card, `Card`, toon materials + ink outlines, `LIGHTS` presets, `camKeys` smootherstep, `sign`, `crackTexture`, captions/chip/button overlays). Improve these, never paste story text into them.
-- **M2 5-second shot**: before a full episode, snapshot or render one shot (`--start/--end`, or `npx hyperframes snapshot --at ...`) and check movement, expressions and 9:16 framing.
+- **M2 5-second shot**: before a full episode, snapshot or render one shot (`build_episode.py ... --test START 5` then render that `_test` folder, or `npx hyperframes snapshot --at ...`) and check movement, expressions and 9:16 framing.
 - **M3 sound**: Kokoro voice (preset `models/voice_preset.json`), original procedural music, SFX, mix, two-pass loudnorm, word timings measured by sherpa-onnx (`scripts/align_words.py`).
 - **M4 pilot**: the 60 s episode, then the final check below.
 
@@ -42,6 +42,8 @@ The console must say `captions: measured word timings (sherpa-onnx)`; if it says
 3. M2 check: `cd episodes/<slug>3d && npx hyperframes snapshot --at <mid of each shot> --no-end -o <scratch>/snap` and read the contact sheets once.
    Check: captions (y≈1270-1370) never cover the eyes, the chip (y≈222) and the button (y≈488) clear the head, props don't hide the face, nothing important outside y 200-1450.
 4. `npx hyperframes render -o ../../output/<slug>/<slug>_3d.mp4 -q delivery -w 4` (run it in the background; about 10-25 min for 60 s on 4 cores).
+5. HyperFrames re-levels the audio (measured -12.1 LUFS on the pilot): put the master mix back:
+   `ffmpeg -y -i <slug>_3d.mp4 -i work/mix_norm.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart <slug>_3d_final.mp4`
 
 ## 4. Final check (both versions)
 - `ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration -of compact OUT`

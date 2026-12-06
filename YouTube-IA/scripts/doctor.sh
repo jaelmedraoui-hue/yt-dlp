@@ -16,7 +16,7 @@ command -v rtk >/dev/null && ok "rtk $(rtk --version 2>/dev/null | awk '{print $
 command -v graphify >/dev/null && ok "graphify" || opt "graphify not installed"
 npx --no-install hyperframes doctor 2>&1 | grep -q "Required checks passed" && ok "hyperframes doctor" || bad "hyperframes doctor (try: npx hyperframes browser ensure)"
 echo "voice test (10 s)..."
-.venv-kokoro/bin/python scripts/tts_kokoro.py "This is the studio voice test. If you can hear this clearly, the narrator is ready, and the next step is a short render test." output/doctor-voice.wav && ok "output/doctor-voice.wav" || bad "voice test"
+.venv-kokoro/bin/python scripts/tts_kokoro.py "This is the studio voice test. If you can hear this clearly, the narrator is ready, and the next step is a short render test. Every episode starts with this quick check, so nothing long is rendered by mistake." output/doctor-voice.wav && ok "output/doctor-voice.wav" || bad "voice test"
 echo "render test (2 s)..."
 if [ -f output/work/timeline.json ] && [ -f episodes/water3d/shots.js ]; then
   python3 scripts/studio3d/build_episode.py episodes/water3d output/work/timeline.json --test 0 2 >/dev/null &&
