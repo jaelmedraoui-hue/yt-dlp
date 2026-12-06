@@ -1,0 +1,164 @@
+{
+  "episodes/water.py": {
+    "mtime": 1796559453.3732474,
+    "seen": 1796559920.5119445,
+    "ast_hash": "2989bdee945b3896d7002ffe7696b21a",
+    "semantic_hash": ""
+  },
+  "episodes/water3d/.hyperframes/video-state.json": {
+    "mtime": 1796559796.0934432,
+    "seen": 1796559920.5119517,
+    "ast_hash": "5fbc75cb599e1025396bb3518e60dd81",
+    "semantic_hash": ""
+  },
+  "episodes/water3d/hyperframes.json": {
+    "mtime": 1796559698.047694,
+    "seen": 1796559920.5119545,
+    "ast_hash": "ab9373009615ca88c9d5b171b5160838",
+    "semantic_hash": ""
+  },
+  "episodes/water3d/meta.json": {
+    "mtime": 1796559698.0477571,
+    "seen": 1796559920.5119557,
+    "ast_hash": "3ea307fe4349903d6932e87a22b94f5b",
+    "semantic_hash": ""
+  },
+  "episodes/water3d/shots.js": {
+    "mtime": 1796559764.1859386,
+    "seen": 1796559920.511957,
+    "ast_hash": "b2a625f16edfd49122da0d38b3966bf4",
+    "semantic_hash": ""
+  },
+  "installer-yt-windows-wsl.sh": {
+    "mtime": 1796559894.7257094,
+    "seen": 1796559920.5119588,
+    "ast_hash": "a1aaa2bf2dd02e5e406501ef7f79e311",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1796558240.9165132,
+    "seen": 1796559920.5119603,
+    "ast_hash": "16e9223b3b55205d7946c72036e111a2",
+    "semantic_hash": ""
+  },
+  "scripts/align_words.py": {
+    "mtime": 1796558665.0725384,
+    "seen": 1796559920.5119615,
+    "ast_hash": "a4740c00dd1947480512f5876f246dd9",
+    "semantic_hash": ""
+  },
+  "scripts/asr_words.py": {
+    "mtime": 1796558899.2716491,
+    "seen": 1796559920.5119624,
+    "ast_hash": "1074f736e5ea1a960dd2e87e760237d6",
+    "semantic_hash": ""
+  },
+  "scripts/calibrate_voice.py": {
+    "mtime": 1796559079.727096,
+    "seen": 1796559920.5119636,
+    "ast_hash": "0a676160201a304fbad20c0943af3f11",
+    "semantic_hash": ""
+  },
+  "scripts/dissect/assemble.py": {
+    "mtime": 1796558931.7456083,
+    "seen": 1796559920.511965,
+    "ast_hash": "991e5f4eae944cfc3290f6d5c8f8dce9",
+    "semantic_hash": ""
+  },
+  "scripts/dissect/check.py": {
+    "mtime": 1796558931.7500782,
+    "seen": 1796559920.5119662,
+    "ast_hash": "4c65fd9c8cbd84193b15c52a30850194",
+    "semantic_hash": ""
+  },
+  "scripts/dissect/dissect_sherpa.py": {
+    "mtime": 1796559054.3795595,
+    "seen": 1796559920.5119677,
+    "ast_hash": "b12cc82ff6c2b7dcba64624d8f0ac440",
+    "semantic_hash": ""
+  },
+  "scripts/dissect/doctor.py": {
+    "mtime": 1796558931.7571783,
+    "seen": 1796559920.5119689,
+    "ast_hash": "8be1e9bf3149cf37b83d3d7bed8f01d1",
+    "semantic_hash": ""
+  },
+  "scripts/dissect/plates.py": {
+    "mtime": 1796558931.7611618,
+    "seen": 1796559920.5119698,
+    "ast_hash": "9dd5fabce9e0b705012d37eab7b1849a",
+    "semantic_hash": ""
+  },
+  "scripts/dissect/timeline.py": {
+    "mtime": 1796558931.7651417,
+    "seen": 1796559920.5119708,
+    "ast_hash": "57f1769edde84060cb55729d27080a67",
+    "semantic_hash": ""
+  },
+  "scripts/doctor.sh": {
+    "mtime": 1796559866.5206099,
+    "seen": 1796559920.5119722,
+    "ast_hash": "93588b4b63b13643f12edb758c4ff95b",
+    "semantic_hash": ""
+  },
+  "scripts/engine.py": {
+    "mtime": 1796559106.880177,
+    "seen": 1796559920.5119734,
+    "ast_hash": "931e43adcf1aab3a23556d0fdad61c32",
+    "semantic_hash": ""
+  },
+  "scripts/setup-cloud.sh": {
+    "mtime": 1796559866.53261,
+    "seen": 1796559920.5119746,
+    "ast_hash": "2667c5c7b8bd0678c89c67c150725855",
+    "semantic_hash": ""
+  },
+  "scripts/studio3d/build_episode.py": {
+    "mtime": 1796559848.4005167,
+    "seen": 1796559920.5119758,
+    "ast_hash": "a3f4f0bf8d687a31d7f352392cfa13cc",
+    "semantic_hash": ""
+  },
+  "scripts/studio3d/studio3d.js": {
+    "mtime": 1796559764.1849322,
+    "seen": 1796559920.511977,
+    "ast_hash": "b7bf7101916446f19517d079e0039960",
+    "semantic_hash": ""
+  },
+  "scripts/tts_kokoro.py": {
+    "mtime": 1796559054.399429,
+    "seen": 1796559920.5119781,
+    "ast_hash": "548c9792545f750890c66caacbfd2cf1",
+    "semantic_hash": ""
+  },
+  ".claude/skills/yt/SKILL.md": {
+    "mtime": 1796559831.7046077,
+    "seen": 1796559920.51198,
+    "ast_hash": "eecf5c3221a7ae82d94af00d391dad9c",
+    "semantic_hash": ""
+  },
+  "PRODUCTION_PLAN.md": {
+    "mtime": 1796559831.8099706,
+    "seen": 1796559920.511981,
+    "ast_hash": "cfaa11c6bcbbe98a688944be143958ec",
+    "semantic_hash": ""
+  },
+  "STYLE_GUIDE.md": {
+    "mtime": 1796559831.805042,
+    "seen": 1796559920.5119817,
+    "ast_hash": "2ae0459a2a6b74b14ca2447b4ba50b04",
+    "semantic_hash": ""
+  },
+  "episodes/water3d/index.html": {
+    "mtime": 1796559764.2298632,
+    "seen": 1796559920.511983,
+    "ast_hash": "f6f0f9667d5e9c895b3a0d2247c36695",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1796558240.9365132,
+    "seen": 1796559920.511984,
+    "ast_hash": "1ed43c2b4a805d0d66c3fe65d6c1ccf7",
+    "semantic_hash": ""
+  }
+}
