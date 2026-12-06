@@ -65,6 +65,21 @@ def kokoro_clips(texts, voice="am_michael", speed=1.2, cache=None):
     return out
 
 
+# Voice direction: (semitones, gain dB) per mood. Duration is kept, so timings and captions do not move.
+MOODS = {"calm": (0, 0), "low": (-1, -1.5), "suspense": (-1.8, -3), "sad": (-2.2, -2.5), "whisper": (-1, -6),
+         "rise": (1, 1), "joy": (1.5, 1.5), "excited": (2, 2.5), "big": (2.5, 3.5)}
+
+def direct(a, mood):
+    """Pitch-shift (formants kept, length kept) and re-level one line for its mood."""
+    st, db = MOODS[mood]
+    if st:
+        p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af",
+                            f"rubberband=pitch={2 ** (st / 12):.5f}:formant=preserved", "-f", "f32le", "-"],
+                           input=a.astype(np.float32).tobytes(), capture_output=True, check=True)
+        b = np.frombuffer(p.stdout, np.float32); a = np.pad(b, (0, max(0, len(a) - len(b))))[:len(a)]
+    return (a * 10 ** (db / 20)).astype(np.float32)
+
+
 # ================================================================ drawing core
 _f = {}
 def F(sz):
@@ -387,13 +402,14 @@ def align_lines(clips, texts, tmp):
     return json.loads(r.stdout)
 
 def render(LINES, SCENES, HILITE=(), out="output/final.mp4", voice="am_michael", speed=1.2,
-           voice_file=None, target=59.0, pause=None, preset="medium", mode="2d"):
+           voice_file=None, target=59.0, pause=None, preset="medium", mode="2d", mood=None):
     """LINES: [(narration, [(scene_name, share_of_line)], chip_text_or_None)].
     SCENES: {name: (draw_fn(fr), [(sfx_name, fraction_of_shot)], bed_name_or_None)}."""
     out = os.path.abspath(out); os.makedirs(os.path.dirname(out), exist_ok=True)
     tmp = os.path.join(os.path.dirname(out), "work"); os.makedirs(tmp, exist_ok=True)
     if voice_file: clips = split_voice(to_wav(voice_file, os.path.join(tmp, "voice_in.wav")), len(LINES))
     else: clips = kokoro_clips([l[0] for l in LINES], voice, speed)
+    clips = [direct(c, (mood or {}).get(i, "calm")) for i, c in enumerate(clips)]
     PAUSE = pause or {}
 
     LEAD, TAIL = 0.12, 0.22

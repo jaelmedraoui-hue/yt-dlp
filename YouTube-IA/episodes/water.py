@@ -378,4 +378,5 @@ SCENES = {
 if __name__ == "__main__":
     render(LINES, SCENES, HILITE, out=os.environ.get("OUT", "output/what_if_water.mp4"),
            voice=os.environ.get("VOICE", "am_michael"), speed=float(os.environ.get("SPEED", "1.2")),
-           voice_file=os.environ.get("VOICE_FILE"), pause={11: 0.6, 0: 0.3}, mode=os.environ.get("MODE", "2d"))
+           voice_file=os.environ.get("VOICE_FILE"), pause={11: 0.6, 0: 0.3}, mood={0: "rise", 1: "big", 2: "excited", 3: "low", 4: "low", 5: "suspense", 6: "sad", 7: "sad", 8: "suspense", 9: "suspense", 10: "whisper", 11: "whisper", 12: "big", 13: "rise"},
+           mode=os.environ.get("MODE", "2d"))

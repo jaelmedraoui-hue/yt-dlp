@@ -33,4 +33,5 @@ SCENES = {  # 3D episode: sound events only
 if __name__ == "__main__":
     render(LINES, SCENES, HILITE, out=os.environ.get("OUT", "output/phones/phones.mp4"), voice=os.environ.get("VOICE", "am_michael"),
            speed=float(os.environ.get("SPEED", "1.2")), voice_file=os.environ.get("VOICE_FILE"), pause={0: 0.3, 9: 0.3, 10: 0.5},
+           mood={0: "rise", 1: "excited", 2: "low", 3: "suspense", 4: "low", 5: "joy", 6: "joy", 7: "calm", 8: "joy", 9: "low", 10: "whisper", 11: "big", 12: "suspense", 13: "rise"},
            mode=os.environ.get("MODE", "audio"))

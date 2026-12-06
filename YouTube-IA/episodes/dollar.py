@@ -37,4 +37,5 @@ SCENES = {  # 3D episode: no 2D draw functions, only sound events
 if __name__ == "__main__":
     render(LINES, SCENES, HILITE, out=os.environ.get("OUT", "output/dollar/dollar.mp4"), voice=os.environ.get("VOICE", "am_michael"),
            speed=float(os.environ.get("SPEED", "1.2")), voice_file=os.environ.get("VOICE_FILE"), pause={0: 0.3, 9: 0.3},
+           mood={0: "rise", 1: "excited", 2: "joy", 3: "excited", 4: "low", 5: "suspense", 6: "big", 7: "excited", 8: "low", 9: "big", 10: "sad", 11: "rise", 12: "low", 13: "rise"},
            mode=os.environ.get("MODE", "audio"))
