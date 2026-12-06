@@ -53,7 +53,7 @@ export function build(studio, TL) {
   RM.add(at(box(1.3, .25, 1.1, "#e7ecf2"), 2.0, .125, -.3), at(box(.9, .05, .8, "#c2cad4", { outline: false }), 2.0, .27, -.3));
   const stack = new THREE.Mesh(new THREE.BoxGeometry(.66, 1, .32), toon("#ffffff", { map: CASH })); S.ink(stack, .02); RM.add(at(stack, 2.0, .3, -.3));
   const readout = textCard(.9, .36, 300, 120); RM.add(at(readout.group, 2.0, .3, .3));
-  const phones = ["BANK", "TAX", "MOM", "???"].map((n, i) => { const c = textCard(1.1, 1.5, 240, 320); c.name = n; RM.add(c.group); return c; });
+  const phones = ["BANK", "TAX", "MOM", "???"].map((n, i) => { const c = textCard(.8, 1.1, 240, 320); c.name = n; RM.add(c.group); return c; });
   const rainRoom = flutter(RM, 120, BILL), throwRoom = flutter(RM, 30, BILL);
 
   // ---------------- street, cash mountain, school and hospital
@@ -132,10 +132,10 @@ export function build(studio, TL) {
       H(-1.2, 1.4, { face: "shock", t, look: [-.4, -1], pose: { ar: [150, 160], al: [-150, -160] } }); },
     count: (p, t) => money(86400000 + 1000 * t) };
   SH.phones = { set: "room", light: "indoor",
-    cam: (p) => camKeys(p, { pos: [0, 2.3, 6.2], look: [0, 2.0, 0], roll: -2 }, { pos: [0, 2.2, 5.2], look: [0, 2.0, 0], roll: 2 }),
+    cam: (p) => camKeys(p, { pos: [0, 2.3, 8.0], look: [0, 1.9, 0], roll: -2 }, { pos: [0, 2.2, 7.0], look: [0, 1.9, 0], roll: 2 }),
     act: (p, t) => { roomPile.scale.set(1.8, 1.2, 1.8);
       phones.forEach((c, i) => { const t0 = [.05, .3, .55, .7][i]; const k = eout(clamp((p - t0) / .06)); c.group.visible = k > 0;
-        const [x, y] = [[-1.6, 3.0], [1.6, 3.1], [-1.7, 1.3], [1.7, 1.2]][i]; c.group.position.set(x, y, .6); c.group.scale.setScalar(k * (1 + .05 * Math.sin(t * 30)));
+        const [x, y] = [[-.85, 3.0], [.85, 3.1], [-.95, 1.5], [.95, 1.4]][i]; c.group.position.set(x, y, .8); c.group.scale.setScalar(k * (1 + .05 * Math.sin(t * 30)));
         c.draw((cx) => drawPhone(cx, c.name, t + i)); });
       H(0, 0, { face: "worried", t, sweat: p > .4, look: [Math.sin(t * 5), 0], pose: { ar: [30, 20], al: [-30, -20] } }); } };
   SH.prices = { set: "store", light: "indoor",
