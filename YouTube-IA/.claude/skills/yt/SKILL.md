@@ -62,7 +62,7 @@ The console must say `captions: measured word timings (sherpa-onnx)`; if it says
 - Draft first: snapshots or a `-q draft` segment for checks, `-q delivery` only for the final render.
 
 ## 5. Deliver and publishing package
-Send the MP4. Say which voice/speed was used and list anything estimated rather than measured. Do not publish.
+Make the upload version: `bash scripts/shorts_export.sh OUT.mp4` (1440x2560 9:16, high bitrate; YouTube gives 1440p+ uploads better processing, so Shorts stay sharp). Send that MP4. Say which voice/speed was used and list anything estimated rather than measured. Do not publish.
 Write `output/<slug>/publish.md` (English, no false claims, nothing copied):
 - Title (≤ 60 characters, curiosity hook, no clickbait lie) and 2 alternates
 - Description (2-3 sentences + 3-5 hashtags, ends with #Shorts)
