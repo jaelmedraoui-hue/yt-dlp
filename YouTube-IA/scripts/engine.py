@@ -327,6 +327,15 @@ def sfx(name):
     if name == "ding":
         m = int(1.2 * SR); tt = np.arange(m) / SR; return .4 * (np.sin(2 * np.pi * 1320 * tt) + .5 * np.sin(2 * np.pi * 1980 * tt)) * env_exp(m, 4)
     if name == "whoosh": m = int(.35 * SR); return .35 * lp(noise(m), 30) * np.sin(np.linspace(0, np.pi, m)) ** 2
+    if name == "cash":  # register "cha-ching": rattle, then two bright bells
+        m = int(1.0 * SR); tt = np.arange(m) / SR; x = .35 * (noise(m) - lp(noise(m), 2)) * env_exp(m, 30)
+        for t0, f in ((.08, 2093), (.2, 2637)):
+            k = int(t0 * SR); x[k:] += .35 * np.sin(2 * np.pi * f * tt[:m - k]) * env_exp(m - k, 6)
+        return x
+    if name == "ring":  # old phone bell, two bursts
+        m = int(1.4 * SR); tt = np.arange(m) / SR; gate = ((tt % .7) < .45).astype(np.float32)
+        return .22 * gate * np.sin(2 * np.pi * 1200 * tt) * (1 + np.sign(np.sin(2 * np.pi * 22 * tt))) / 2
+    if name == "snore": m = int(1.6 * SR); return .25 * lp(noise(m), 40) * np.sin(np.linspace(0, np.pi, m)) ** 2
     return np.zeros(1, np.float32)
 def bed(name, m):
     if name == "rain": return .22 * (noise(m) - lp(noise(m), 2))

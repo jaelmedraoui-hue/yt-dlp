@@ -21,3 +21,4 @@ Measured vs estimated: loudness, duration, format, shot times and word timings a
 
 ## Episodes
 - `episodes/water.py` + `episodes/water3d/` - What if all the water on Earth vanished for one day? (pilot, 59 s, 2D and 3D, -14.9 LUFS)
+- `episodes/dollar.py` + `episodes/dollar3d/` - What if you got one dollar every millisecond? (59 s, 3D, 141 words; new library pieces: flutter bills, money counter, cash pile)

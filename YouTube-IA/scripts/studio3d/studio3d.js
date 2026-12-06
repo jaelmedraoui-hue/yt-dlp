@@ -212,12 +212,15 @@ export function overlays(root) {
     #chip:before{content:"";position:absolute;left:30px;top:24px;width:22px;height:22px;background:#46a0ff;border-radius:50% 0 50% 50%;transform:rotate(-45deg)}
     #btn{position:absolute;top:488px;left:50%;background:#e61e2d;color:#fff;font:900 62px/144px Inter;padding:0 60px;border-radius:72px;
     border:6px solid #16161e;white-space:nowrap}
+    #count{position:absolute;left:0;right:0;top:330px;text-align:center;font:900 112px/1 Inter;color:#46e07a;
+    -webkit-text-stroke:20px #16161e;paint-order:stroke fill;letter-spacing:-2px}
     #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.28) 100%)}`;
   document.head.appendChild(css);
   const mk = (id, txt = "") => { const d = document.createElement("div"); d.id = id; d.textContent = txt; root.appendChild(d); return d; };
-  const vig = mk("vig"), chip = mk("chip"), cap = mk("cap"), btn = mk("btn", "FOLLOW FOR MORE");
+  const vig = mk("vig"), chip = mk("chip"), cap = mk("cap"), btn = mk("btn", "FOLLOW FOR MORE"), count = mk("count");
   return {
-    set(t, TL, button) {
+    set(t, TL, button, counter) {
+      if (counter != null) { count.textContent = counter; count.style.display = ""; } else count.style.display = "none";
       const w = TL.words.find((w) => t >= w.start && t < w.end);
       if (w) { const k = eout((t - w.start) / 0.07); cap.textContent = w.word; cap.style.color = w.hi ? "#ffdc28" : "#fff"; cap.style.transform = `scale(${lerp(.82, 1, k)})`; cap.style.display = ""; }
       else cap.style.display = "none";
@@ -244,9 +247,57 @@ export function run({ studio, TL, SHOTS, sets, ui }) {
     studio.cam(k);
     studio.scene.traverse((o) => { if (o.userData.card && o.visible) o.userData.card.face(studio.camera); });
     studio.renderer.render(studio.scene, studio.camera);
-    ui.set(t, TL, S.button ? S.button(p) : 0);
+    ui.set(t, TL, S.button ? S.button(p) : 0, S.count ? S.count(p, lt) : null);
   };
   window.__yt_render = render;   // index.html registers the hf-seek listener synchronously and calls this
   render(0);
 }
 export function camKeys(p, a, b, e = ease) { const q = e(p); return { pos: lerp3(a.pos, b.pos, q), look: lerp3(a.look, b.look, q), fov: lerp(a.fov || 38, b.fov || 38, q), roll: lerp(a.roll || 0, b.roll || 0, q) }; }
+
+// ------------------------------------------------------------------ common set pieces
+export const ground = (w, d, c, o) => { const m = plane(w, d, c, o); m.rotation.x = -Math.PI / 2; return m; };
+export const glow = (r, c, op = 1) => new THREE.Mesh(new THREE.SphereGeometry(r, 32, 16), new THREE.MeshBasicMaterial({ color: c, fog: false, transparent: op < 1, opacity: op }));
+export function stars(n = 900, seed = 7) {
+  const r = rng(seed), pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { const u = r() * 2 - 1, a = r() * Math.PI * 2, k = Math.sqrt(1 - u * u); pos.set([500 * k * Math.cos(a), 500 * Math.abs(u) + 20, 500 * k * Math.sin(a)], i * 3); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  return new THREE.Points(g, new THREE.PointsMaterial({ color: "#ffffff", size: 3, sizeAttenuation: false, fog: false }));
+}
+export const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
+// flutter: falling or thrown flat pieces (bills, paper, confetti, leaves). State is a pure function of t.
+//   rain:  f(t, {center:[x,y,z], area:[w,d], top, floor, life, seed, rate})   loops forever
+//   burst: f(t, {origin:[x,y,z], vel:[vx,vy,vz], spread, life, seed, gravity})  t = time since the throw
+export function flutter(parent, n, map, w = .34, h = .16) {
+  const mat = new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide }), geo = new THREE.PlaneGeometry(w, h);
+  const ms = [...Array(n)].map(() => { const m = new THREE.Mesh(geo, mat); m.visible = false; parent.add(m); return m; });
+  return (t, o = {}) => {
+    const R = rng(o.seed || 1), life = o.life || 2.5, rate = o.rate ?? 1;
+    ms.forEach((m) => {
+      const a1 = R(), a2 = R(), a3 = R(), a4 = R(), a5 = R(), keep = R() < rate;
+      if (!keep || t < 0) { m.visible = false; return; }
+      let a, x, y, z;
+      if (o.origin) {
+        a = t - a4 * (o.stagger || 0); if (a < 0 || a > life) { m.visible = false; return; }
+        const sp = o.spread || 2, v = o.vel || [0, 3, 0];
+        x = o.origin[0] + (v[0] + (a1 - .5) * sp) * a; z = o.origin[2] + (v[2] + (a2 - .5) * sp) * a;
+        y = Math.max(o.floor ?? 0, o.origin[1] + (v[1] + a3 * sp * .5) * a - (o.gravity ?? 3) * a * a / 2);
+      } else {
+        const [cx, cy, cz] = o.center || [0, 0, 0], [aw, ad] = o.area || [6, 6], top = o.top ?? 6, floor = o.floor ?? 0;
+        a = ((t + a4 * life) % life) / life;
+        x = cx + (a1 - .5) * aw + .25 * Math.sin(a * 9 + a5 * 6); z = cz + (a2 - .5) * ad; y = cy + top - (top - floor) * a;
+      }
+      m.visible = true; m.position.set(x, y, z); m.rotation.set(a * (3 + a3 * 6), a * (2 + a5 * 5), a * (1 + a1 * 4));
+    });
+  };
+}
+export function billTexture() {
+  const cv = document.createElement("canvas"); cv.width = 128; cv.height = 60; const c = cv.getContext("2d"), P = pen(c);
+  P.rrect(2, 2, 126, 58, 6, "#7fc77a", "#2f6b33", 4); P.ell(64, 30, 17, 20, "#cfeccc", "#2f6b33", 3); P.text(64, 31, "$", 26, "#2f6b33");
+  P.text(18, 16, "1", 16, "#2f6b33"); P.text(110, 46, "1", 16, "#2f6b33");
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+export function drawBill(ctx, x, y, s, rot = 0) {
+  const P = pen(ctx); ctx.save(); ctx.translate(x, y); ctx.rotate(rot * Math.PI / 180);
+  P.rrect(-30 * s, -14 * s, 30 * s, 14 * s, 3 * s, "#7fc77a", INK, 3 * s); P.ell(0, 0, 8 * s, 9 * s, "#cfeccc", "#2f6b33", 2 * s);
+  P.text(0, 1, "$", 12 * s, "#2f6b33"); ctx.restore();
+}
