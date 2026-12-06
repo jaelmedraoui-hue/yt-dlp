@@ -42,6 +42,9 @@ The console must say `captions: measured word timings (sherpa-onnx)`; if it says
 ## 3. 3D version (HyperFrames + Three.js, preferred look)
 1. Copy `episodes/water3d/shots.js` to `episodes/<slug>3d/shots.js`. It exports `build(studio, TL)` returning `{SHOTS, sets}`;
    each shot `{set, light, cam(p,t), act(p,t,ctx), shake:[[at, amp, decay]], button(p)}`. Every frame must be a pure function of time (seeded `rng`, no `Math.random`, no timers).
+   Backgrounds (STYLE_GUIDE "Backgrounds"): every set gets textured, cluttered, mood-lit dressing. One line per set:
+   `S.kit.park(G, {avoid})`, `S.kit.room(G, {floor, wall, wallZ})`, `S.kit.street(G)` (returns lamp posts; `l.userData.set(true)` at night), `S.kit.indoor(G, {floor, wallZ})`;
+   or pieces: `skin(kind, color, w, d)` (grass, planks, brick, tiles, asphalt, sand, rock, wallpaper, carpet, plaster), `beam`, `tube`, `lampPost`, `stringLights`, `tufts`, `flowers`, `pebbles`, `bush`, `cloud`, `frame`, `shelf`.
    Hero: `H(x, z, {face, pose, walk, look, sweat, shiver, cold, ...}, drawExtraFn)`. Camera: every shot moves (push, pull, tilt, roll ±1-4°), smootherstep, shake on impacts.
 2. `python3 scripts/studio3d/build_episode.py episodes/<slug>3d output/<slug>/work/timeline.json`
 3. M2 check: `cd episodes/<slug>3d && npx hyperframes snapshot --at <mid of each shot> --no-end -o <scratch>/snap` and read the contact sheets once.

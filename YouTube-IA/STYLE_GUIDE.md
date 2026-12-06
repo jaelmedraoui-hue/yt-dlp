@@ -52,3 +52,10 @@ Our pilot: 124 words, speech 35 s of 59 s (59 %). Next episodes: 135-145 words, 
 - Narration: natural American English, one consistent narrator (Kokoro am_michael, 1.2×).
 - Every episode ends with a human, warm or surprising turn (the phone placed face down, the money given away), then a loop back to the first shot.
 - Recurring cast: the hero (blue beanie, orange hoodie) and the friend (yellow beanie, purple hoodie); coworkers and kids use the same drawing with other colours.
+
+## Backgrounds (rich 3D sets)
+Detailed, textured 3D sets behind flat 2D characters; light colour tells the setting and mood:
+- Every surface textured (grass, planks, brick, tiles, asphalt, sand), never flat colour; the frame is full of clutter (tufts, flowers, pebbles, bushes, shelves, frames, lamps).
+- Motivated light: ceiling tubes and lamps cast soft shafts (`beam`), street lamps at night, warm interiors, cool offices, gold dusk, deep-blue night.
+- Depth: detailed foreground ground, mid props, hazy hills and clouds far back; a soft vignette on every frame.
+- One `S.kit.*` call per set; keep clutter out of the action zone (`avoid`) so faces and hands stay clear.
