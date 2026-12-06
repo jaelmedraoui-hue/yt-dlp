@@ -47,38 +47,29 @@ def split_voice(a, n):
     return [trim(a[x:y], thr) for x, y in zip(b, b[1:])]
 
 
-def kokoro_clips(texts, voice="am_michael", speed=1.2, cache=None):
+def kokoro_clips(texts, voice="am_michael", speed=1.2, cache=None, speeds=None):
     """One clip per line, cached by (text, voice, speed). Free local Kokoro (Apache-2.0)."""
     cache = cache or os.path.join(MODELS, "tts-cache"); os.makedirs(cache, exist_ok=True)
     k, out = None, []
-    for t in texts:
-        key = hashlib.sha1(f"{voice}|{speed}|{t}".encode()).hexdigest()[:16]
+    for i, t in enumerate(texts):
+        sp = round(speed * (speeds[i] if speeds else 1), 3)
+        key = hashlib.sha1(f"{voice}|{sp}|{t}".encode()).hexdigest()[:16]
         p = os.path.join(cache, key + ".npy")
         if not os.path.exists(p):
             if k is None:
                 from kokoro_onnx import Kokoro
                 k = Kokoro(os.path.join(MODELS, "kokoro-v1.0.onnx"), os.path.join(MODELS, "voices-v1.0.bin"))
-            a, sr = k.create(t, voice=voice, speed=speed, lang="en-gb" if voice.startswith("b") else "en-us")
+            a, sr = k.create(t, voice=voice, speed=sp, lang="en-gb" if voice.startswith("b") else "en-us")
             a = np.interp(np.arange(int(len(a) * SR / sr)) * sr / SR, np.arange(len(a)), a).astype(np.float32)
             np.save(p, a)
         out.append(trim(np.load(p), 0.01))
     return out
 
 
-# Voice direction: (semitones, gain dB) per mood. Duration is kept, so timings and captions do not move.
-MOODS = {"calm": (0, 0), "low": (-1, -1.5), "suspense": (-1.8, -3), "sad": (-2.2, -2.5), "whisper": (-1, -6),
-         "rise": (1, 1), "joy": (1.5, 1.5), "excited": (2, 2.5), "big": (2.5, 3.5)}
-
-def direct(a, mood):
-    """Pitch-shift (formants kept, length kept) and re-level one line for its mood."""
-    st, db = MOODS[mood]
-    if st:
-        p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af",
-                            f"rubberband=pitch={2 ** (st / 12):.5f}:formant=preserved", "-f", "f32le", "-"],
-                           input=a.astype(np.float32).tobytes(), capture_output=True, check=True)
-        b = np.frombuffer(p.stdout, np.float32); a = np.pad(b, (0, max(0, len(a) - len(b))))[:len(a)]
-    return (a * 10 ** (db / 20)).astype(np.float32)
-
+# Voice direction: (speed multiplier, gain dB) per mood. Kokoro reads each line at its own pace; no pitch processing,
+# so the voice stays natural. Timings and captions are measured from the result.
+MOODS = {"calm": (1, 0), "low": (.95, -1), "suspense": (.9, -2.5), "sad": (.88, -2), "whisper": (.88, -5),
+         "rise": (1.03, .5), "joy": (1.05, 1), "excited": (1.08, 1.5), "big": (1, 2.5)}
 
 # ================================================================ drawing core
 _f = {}
@@ -408,8 +399,10 @@ def render(LINES, SCENES, HILITE=(), out="output/final.mp4", voice="am_michael",
     out = os.path.abspath(out); os.makedirs(os.path.dirname(out), exist_ok=True)
     tmp = os.path.join(os.path.dirname(out), "work"); os.makedirs(tmp, exist_ok=True)
     if voice_file: clips = split_voice(to_wav(voice_file, os.path.join(tmp, "voice_in.wav")), len(LINES))
-    else: clips = kokoro_clips([l[0] for l in LINES], voice, speed)
-    clips = [direct(c, (mood or {}).get(i, "calm")) for i, c in enumerate(clips)]
+    M = [MOODS[(mood or {}).get(i, "calm")] for i in range(len(LINES))]
+    if voice_file: M = [(1, db) for _, db in M]   # a recording keeps its own pace
+    else: clips = kokoro_clips([l[0] for l in LINES], voice, speed, speeds=[m[0] for m in M])
+    clips = [(c * 10 ** (m[1] / 20)).astype(np.float32) for c, m in zip(clips, M)]
     PAUSE = pause or {}
 
     LEAD, TAIL = 0.12, 0.22
