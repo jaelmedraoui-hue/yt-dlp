@@ -50,6 +50,7 @@ export function build(studio, TL) {
   PK.add(at(box(2.2, .12, .7, "#b07a4a"), BN[0], .55, BN[1]), at(box(2.2, .6, .1, "#b07a4a"), BN[0], .95, BN[1] - .35),
     at(box(.12, .55, .6, "#555"), BN[0] - .9, .27, BN[1]), at(box(.12, .55, .6, "#555"), BN[0] + .9, .27, BN[1]));
   const sun = glow(6, "#fff1b0"); PK.add(at(sun, 60, 70, -300));
+  S.kit.park(PK, { avoid: [-4.5, 3, -3.2, 2] });
 
   // ---------------- space: the spinning Earth
   const W = mk("world"); W.add(stars());

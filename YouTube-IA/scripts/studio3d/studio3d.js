@@ -301,3 +301,107 @@ export function drawBill(ctx, x, y, s, rot = 0) {
   P.rrect(-30 * s, -14 * s, 30 * s, 14 * s, 3 * s, "#7fc77a", INK, 3 * s); P.ell(0, 0, 8 * s, 9 * s, "#cfeccc", "#2f6b33", 2 * s);
   P.text(0, 1, "$", 12 * s, "#2f6b33"); ctx.restore();
 }
+
+// ------------------------------------------------------------------ rich backgrounds: textured surfaces, light shafts, clutter
+// Pattern textures are near-white detail, so the material colour tints them: surf("brick") on "#c0504d" = red brick.
+const _surf = {};
+export function surf(kind, rx = 1, ry = 1) {
+  let base = _surf[kind];
+  if (!base) {
+    const S = 256, cv = document.createElement("canvas"); cv.width = cv.height = S; const c = cv.getContext("2d"), r = rng(kind.length * 977 + kind.charCodeAt(0));
+    const fill = (x, y, w, h, col, a = 1) => { c.globalAlpha = a; c.fillStyle = col; c.fillRect(x, y, w, h); };
+    const line = (pts, w, col, a) => { c.globalAlpha = a; c.strokeStyle = col; c.lineWidth = w; c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); };
+    const tone = (lo) => { const v = Math.round(lo + r() * (255 - lo)); return `rgb(${v},${v},${v})`; };
+    fill(0, 0, S, S, "#ffffff");
+    if (kind === "grass") { fill(0, 0, S, S, "#e4e4e4"); for (let i = 0; i < 2600; i++) { const x = r() * S, y = r() * S, l = 4 + r() * 8; line([[x, y], [x + (r() - .5) * 3, y - l]], 1.6, r() < .55 ? "#000" : "#fff", .07 + r() * .08); } }
+    else if (kind === "planks") { for (let b = 0; b < 8; b++) { const y = b * 32; fill(0, y, S, 32, tone(205));
+        for (let k = 0; k < 5; k++) { const yy = y + 4 + r() * 24; line([[0, yy], [S / 2, yy + (r() - .5) * 4], [S, yy]], 1, "#000", .09); }
+        fill(0, y + 30, S, 2, "#000", .45); const jx = r() * S; fill(jx, y, 2, 32, "#000", .4); } }
+    else if (kind === "brick") { fill(0, 0, S, S, "#f4f4f4"); for (let row = 0; row < 8; row++) for (let k = -1; k < 4; k++) { const x = k * 64 + (row % 2) * 32 + 3, y = row * 32 + 3;
+        fill(x, y, 58, 26, tone(185)); fill(x, y + 22, 58, 4, "#000", .14); fill(x, y, 58, 3, "#fff", .25); } }
+    else if (kind === "tiles") { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) fill(i * 64, j * 64, 64, 64, tone(232));
+      for (let k = 0; k <= 4; k++) { fill(k * 64 - 1.5, 0, 3, S, "#000", .22); fill(0, k * 64 - 1.5, S, 3, "#000", .22); } }
+    else if (kind === "asphalt") { fill(0, 0, S, S, "#d8d8d8"); for (let i = 0; i < 7000; i++) fill(r() * S, r() * S, 1 + r() * 2, 1 + r() * 2, r() < .5 ? "#000" : "#fff", .12 + r() * .2);
+      for (let k = 0; k < 4; k++) { let x = r() * S, y = r() * S; const p = [[x, y]]; for (let s = 0; s < 5; s++) p.push([x += (r() - .5) * 40, y += (r() - .5) * 40]); line(p, 1.5, "#000", .25); } }
+    else if (kind === "sand") { for (let i = 0; i < 3500; i++) fill(r() * S, r() * S, 1.5, 1.5, r() < .5 ? "#000" : "#fff", .1 + r() * .12);
+      for (let k = 0; k < 10; k++) { const y0 = r() * S, p = []; for (let x = 0; x <= S; x += 16) p.push([x, y0 + 5 * Math.sin(x / 30 + k)]); line(p, 3, "#000", .06); } }
+    else if (kind === "rock") { fill(0, 0, S, S, "#e6e6e6"); for (let i = 0; i < 70; i++) { c.globalAlpha = .1 + r() * .1; c.fillStyle = r() < .5 ? "#000" : "#fff"; c.beginPath(); c.arc(r() * S, r() * S, 8 + r() * 36, 0, 7); c.fill(); }
+      for (let k = 0; k < 9; k++) { let x = r() * S, y = r() * S; const p = [[x, y]]; for (let s = 0; s < 6; s++) p.push([x += (r() - .5) * 50, y += r() * 30]); line(p, 2, "#000", .35); } }
+    else if (kind === "wallpaper") { for (let x = 0; x < S; x += 32) fill(x, 0, 16, S, "#000", .05); for (let y = 16; y < S; y += 32) for (let x = 24; x < S; x += 32) fill(x - 3, y - 3, 6, 6, "#000", .08); }
+    else if (kind === "carpet") { for (let i = 0; i < 9000; i++) fill(r() * S, r() * S, 1.5, 1.5, r() < .5 ? "#000" : "#fff", .1 + r() * .12); }
+    else { for (let i = 0; i < 30; i++) { c.globalAlpha = .012; c.fillStyle = "#000"; c.beginPath(); c.arc(r() * S, r() * S, 20 + r() * 60, 0, 7); c.fill(); }   // plaster
+      for (let i = 0; i < 2500; i++) fill(r() * S, r() * S, 1.2, 1.2, "#000", .06); }
+    base = _surf[kind] = new THREE.CanvasTexture(cv); base.colorSpace = THREE.SRGBColorSpace; base.wrapS = base.wrapT = THREE.RepeatWrapping; base.anisotropy = 8;
+  }
+  const t = base.clone(); t.needsUpdate = true; t.repeat.set(rx, ry); return t;
+}
+// skin: a textured floor (default) or wall (o.wall) laid just over an existing surface. tile = metres per pattern repeat.
+export function skin(kind, c, w, d, { x = 0, y = .006, z = 0, wall = false, tile = 2 } = {}) {
+  const m = plane(w, d, c, { map: surf(kind, w / tile, d / tile) });
+  if (!wall) m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); return m;
+}
+let _beamA;
+export function beam(rt, rb, h, c = "#fff6d0", op = .2) {   // volumetric light shaft, top at the origin
+  if (!_beamA) { const cv = document.createElement("canvas"); cv.width = 4; cv.height = 128; const g = cv.getContext("2d"), gr = g.createLinearGradient(0, 0, 0, 128);
+    gr.addColorStop(0, "#fff"); gr.addColorStop(1, "#000"); g.fillStyle = gr; g.fillRect(0, 0, 4, 128); _beamA = new THREE.CanvasTexture(cv); }
+  const g = new THREE.CylinderGeometry(rt, rb, h, 24, 1, true); g.translate(0, -h / 2, 0);
+  return new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: op, alphaMap: _beamA, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+}
+// scatter: n instanced copies of geo over area [x0,x1,z0,z1], skipping the action zone `avoid` (same shape)
+export function scatter(geo, color, n, area, { avoid, seed = 1, s = [.7, 1.3], y = 0 } = {}) {
+  const im = new THREE.InstancedMesh(geo, toon(color), n), r = rng(seed), o = new THREE.Object3D(); let k = 0;
+  for (let i = 0; i < n * 4 && k < n; i++) { const x = lerp(area[0], area[1], r()), z = lerp(area[2], area[3], r());
+    if (avoid && x > avoid[0] && x < avoid[1] && z > avoid[2] && z < avoid[3]) continue;
+    o.position.set(x, y, z); o.rotation.set(0, r() * 6.28, 0); o.scale.setScalar(lerp(s[0], s[1], r())); o.updateMatrix(); im.setMatrixAt(k++, o.matrix); }
+  im.count = k; return im;
+}
+const _tuft = (() => { const g = new THREE.ConeGeometry(.05, .32, 4); g.translate(0, .16, 0); return g; })();
+export const tufts = (c, n, area, o) => scatter(_tuft, c, n, area, o);
+export function flowers(n, area, o = {}) { const g = new THREE.Group(), cols = o.colors || ["#ff6b8b", "#ffd23f", "#ffffff", "#c77dff"];
+  const stem = new THREE.CylinderGeometry(.012, .012, .3, 4); stem.translate(0, .15, 0); const head = new THREE.SphereGeometry(.06, 8, 6); head.translate(0, .31, 0);
+  const h = scatter(head, "#ffffff", n, area, o), c = new THREE.Color(); for (let i = 0; i < h.count; i++) h.setColorAt(i, c.set(cols[i % cols.length]));
+  g.add(scatter(stem, "#2f8a3a", n, area, o), h); return g; }
+export const pebbles = (c, n, area, o) => scatter(new THREE.DodecahedronGeometry(.12, 0).scale(1, .5, 1), c, n, area, o);
+export function bush(seed = 1, s = 1, c = "#3f9e4a") { const g = new THREE.Group(), r = rng(seed);
+  for (let i = 0; i < 4; i++) g.add(at(ball((.45 + r() * .25) * s, i % 2 ? c : col(c, "#000", .15).getStyle()), (r() - .5) * .9 * s, (.35 + r() * .25) * s, (r() - .5) * .5 * s)); return g; }
+export function cloud(seed = 1, s = 1) { const g = new THREE.Group(), r = rng(seed);
+  for (let i = 0; i < 5; i++) g.add(at(mesh(new THREE.SphereGeometry((2 + r() * 1.5) * s, 20, 12), new THREE.MeshBasicMaterial({ color: i % 2 ? "#ffffff" : "#f1f5fb" }), { outline: false }), (i - 2) * 2.2 * s, r() * 1.2 * s, (r() - .5) * s)); return g; }
+export function lampPost(h = 3.4, c = "#ffe6a0", on = false) { const g = new THREE.Group(), head = glow(.18, c); g.add(at(cyl(.06, .09, h, "#2b2e36"), 0, h / 2, 0), at(box(.5, .08, .08, "#2b2e36"), .2, h, 0), at(head, .4, h - .12, 0));
+  const b = beam(.15, 1.4, h, c, .18); b.position.set(.4, h - .12, 0); g.add(b); g.userData.set = (v) => { b.visible = v; head.material.color.set(v ? c : "#c9c9c9"); }; g.userData.set(on); return g; }
+export function tube(len = 2, c = "#f4fbff", op = .16, h = 4) { const g = new THREE.Group(); g.add(box(len, .08, .25, "#d8dde4"), at(new THREE.Mesh(new THREE.BoxGeometry(len * .95, .02, .18), new THREE.MeshBasicMaterial({ color: c })), 0, -.05, 0));
+  const b = beam(.2, 1.4, h, c, op); b.scale.x = len / .4 * .5; b.position.y = -.06; g.add(b); return g; }
+export function stringLights(a, b, n = 14, sag = .5, cols = ["#ffd878", "#ff9a5a", "#fff1c0"]) { const g = new THREE.Group(), pts = [];
+  for (let i = 0; i <= n; i++) { const k = i / n, p = lerp3(a, b, k); p[1] -= sag * 4 * k * (1 - k); pts.push(new THREE.Vector3(...p)); if (i && i < n) g.add(at(glow(.07, cols[i % cols.length]), ...p)); }
+  g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: "#2b2e36" }))); return g; }
+export function frame(w, h, c = "#ffffff", art = "#7fb2e5") { const g = new THREE.Group(); g.add(box(w, h, .06, "#5a3d2b"), at(box(w * .82, h * .82, .02, c, { outline: false }), 0, 0, .035));
+  g.add(at(new THREE.Mesh(new THREE.CircleGeometry(Math.min(w, h) * .25, 20), new THREE.MeshBasicMaterial({ color: art })), 0, 0, .05)); return g; }
+export function shelf(w = 1.6, seed = 1) { const g = new THREE.Group(), r = rng(seed); g.add(box(w, .06, .3, "#8a5a3c"));
+  for (let x = -w / 2 + .1; x < w / 2 - .1; x += .09 + r() * .04) { const h = .22 + r() * .14; g.add(at(box(.07, h, .22, ["#e64a3c", "#3d7fd6", "#ffd23f", "#2fb39a", "#8e5bd6"][Math.floor(r() * 5)], { outline: false }), x, .03 + h / 2, 0)); } return g; }
+
+// kit: one call dresses a whole setting on top of an existing set (same coordinates as the episodes' sets)
+export const kit = {
+  park(g, { grass = "#7cc46a", area = [-25, 25, -30, 8], avoid = [-4.5, 4, -3.5, 3], seed = 1, hills = true, base } = {}) {
+    const dark = col(grass, "#123d12", .35).getStyle(), r = rng(seed), tf = tufts(dark, 1400, area, { seed, s: [.45, .85] });
+    if (base) { base.material.map = surf("grass", 240, 240); base.material.needsUpdate = true; } else g.add(skin("grass", grass, 160, 120, { z: -40, tile: 2.5 }));
+    g.add(tf, flowers(160, area, { avoid, seed: seed + 1 }), pebbles("#b8b0a2", 70, area, { avoid, seed: seed + 2 }));
+    for (let i = 0; i < 9; i++) g.add(at(bush(seed + i, .8 + r() * .7), (r() - .5) * 40, 0, -6 - r() * 22));
+    if (hills) [[-60, -150, 40], [10, -170, 55], [70, -140, 38]].forEach(([x, z, s], i) => { const h = ball(s, ["#6fb85a", "#5fa94e", "#7cc46a"][i], { outline: false }); h.scale.y = .35; g.add(at(h, x, -2, z)); });
+    [[-30, 45, -190, 1.6], [25, 52, -230, 2], [70, 40, -180, 1.4], [-80, 48, -220, 1.8]].forEach(([x, y, z, s], i) => g.add(at(cloud(seed + 20 + i, s), x, y, z)));
+    return tf;
+  },
+  room(g, { floor = "#c98f5a", wall = "#f1dfc0", wallZ = -3.05, frames = [[-2.6, 3.2], [4.4, 3.1]], shelfAt = [4.4, 2.1], rug, floorTex = "planks", ftile = 2.4 } = {}) {
+    g.add(skin(floorTex, floor, 40, 40, { tile: ftile }), skin("wallpaper", wall, 40, 12, { wall: true, y: 6, z: wallZ + .01, tile: 1.2 }), at(box(40, .25, .06, "#ffffff"), 0, .125, wallZ + .03));
+    frames.forEach(([x, y], i) => g.add(at(frame(.8 + i * .2, 1.0, "#fff8ee", ["#7fb2e5", "#f2a65a", "#6cc04a"][i % 3]), x, y, wallZ + .04)));
+    if (shelfAt) g.add(at(shelf(1.6, 3), shelfAt[0], shelfAt[1], wallZ + .16));
+    if (rug) g.add(skin("carpet", rug[2], rug[3], rug[4], { x: rug[0], z: rug[1], y: .03, tile: .8 }));
+  },
+  street(g, { roadZ = 3, walkZ = -.4, x0 = -60, x1 = 60, seed = 3 } = {}) {
+    g.add(skin("asphalt", "#4b4f58", 800, 8, { z: roadZ, y: .012, tile: 3 }), skin("tiles", "#c9c9c9", 800, 3, { z: walkZ, y: .206, tile: 1 }));
+    const lamps = []; for (let x = x0; x <= x1; x += 14) { const l = lampPost(); lamps.push(l); g.add(at(l, x, .2, walkZ - 1.2)); }
+    return lamps;
+  },
+  indoor(g, { floor = "tiles", fc = "#dcdcd6", wall = "#eef0e6", wallZ = -4.05, tubes = [-3, 3], ceil = 4.6, tile = 1.2 } = {}) {
+    g.add(skin(floor, fc, 40, 40, { tile }), skin("plaster", wall, 40, 12, { wall: true, y: 6, z: wallZ + .01, tile: 3 }), at(box(40, .2, .06, "#b9bec6"), 0, .1, wallZ + .03));
+    tubes.forEach((x) => g.add(at(tube(2.2, "#f4fbff", .14, ceil), x, ceil, wallZ + 2)));
+  },
+};

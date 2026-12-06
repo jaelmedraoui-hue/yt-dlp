@@ -71,7 +71,7 @@ export function build(studio, TL) {
     hero.draw((ctx) => { const j = drawHero(ctx, o); if (extra) extra(ctx, j); }); };
 
   // ---------------- kitchen
-  const K = mk("kitchen");
+  const K = mk("kitchen"); S.kit.room(K, { floor: "#d9ab72", wall: "#f6e7c8", floorTex: "tiles", ftile: 1.2, frames: [[.3, 3.3]], shelfAt: null });
   K.add(ground(40, 40, "#d9ab72"), at(box(40, 12, .3, "#f6e7c8"), 0, 6, -3.2));
   K.add(at(box(3.2, 1.25, 1.2, "#6fa3c9"), 2.6, .625, -2.4), at(box(3.4, .12, 1.3, "#f4f4f4"), 2.6, 1.31, -2.4));
   K.add(at(box(1.1, .04, .7, "#9aa7b3", { outline: false }), 2.6, 1.38, -2.3), at(box(3.2, 1.0, .6, "#5d8fb8"), 2.6, 3.7, -2.85));
@@ -85,7 +85,7 @@ export function build(studio, TL) {
   const dust = puffs(K, 40, "#b08a5a", .09);
 
   // ---------------- beach and sea floor (the drop is 40 m: a cartoon "4 km")
-  const B = mk("beach");
+  const B = mk("beach"); B.add(S.skin("sand", "#ecd29b", 600, 300, { z: 145, tile: 3 }), S.pebbles("#f4efe6", 80, [-20, 20, -4, 12], { avoid: [-5, 5, -3, 3], seed: 7 }));
   B.add(at(box(600, 40, 300, "#ecd29b", { outline: false }), 0, -20, 145));
   const bed = ground(600, 400, "#c19a6b"); const bedTex = crackTexture("#c9a274", "#9c7a52", 3); bedTex.repeat.set(60, 40);
   bed.material.map = bedTex; at(bed, 0, -40, -205); B.add(bed);
@@ -121,7 +121,7 @@ export function build(studio, TL) {
   W.add(at(glow(3, "#fff1b0"), -60, 30, -120));
 
   // ---------------- store
-  const ST = mk("store");
+  const ST = mk("store"); S.kit.indoor(ST);
   ST.add(ground(40, 40, "#dcdcd6"), at(box(40, 12, .3, "#eef0e6"), 0, 6, -4.2));
   const r2 = rng(21), PROD = ["#e74c3c", "#f1c40f", "#3498db", "#9b59b6", "#2ecc71"];
   for (const sx of [-3.2, 0, 3.2]) {
@@ -136,7 +136,7 @@ export function build(studio, TL) {
   ST.add(at(box(.4, .5, .35, "#3498db"), -2.4, .25, -1.6, .6));
 
   // ---------------- desert (sun, head, night, crawl, drop)
-  const DS = mk("desert");
+  const DS = mk("desert"); DS.add(S.tufts("#a98a52", 500, [-30, 30, -60, 6], { avoid: [-4, 4, -3, 3], seed: 5, s: [.5, 1] }), S.pebbles("#b58b5c", 120, [-30, 30, -60, 6], { avoid: [-4, 4, -3, 3], seed: 6 }));
   const dg = ground(800, 800, "#e0b97c"); const crack = crackTexture("#e3bd82", "#a9804e", 9); crack.repeat.set(70, 70); dg.material.map = crack; DS.add(dg);
   [[-5, -9], [7, -16], [-14, -30], [16, -40]].forEach(([x, z], i) => DS.add(at(deadTree(40 + i), x, 0, z)));
   const r3 = rng(31); for (let i = 0; i < 25; i++) DS.add(at(ball(.3 + r3() * .7, "#b58b5c"), (r3() - .5) * 60, .1, -4 - r3() * 60));
@@ -150,7 +150,7 @@ export function build(studio, TL) {
 
   // ---------------- garden and forest
   const G = mk("garden");
-  const grass = ground(600, 600, "#6cc04a"); G.add(grass);
+  const grass = ground(600, 600, "#6cc04a"); G.add(grass); const gTufts = S.kit.park(G, { grass: "#6cc04a", base: grass, hills: false, avoid: [-4, 4, -3, 2] });
   const trees = [[-3.5, -3, 1], [3.8, -4, 2], [-7, -9, 3], [6, -10, 4], [0, -14, 5]].map(([x, z, s]) => { const t = tree(s, 2.6); G.add(at(t, x, 0, z)); return t; });
   const pines = []; const r4 = rng(41);
   for (let i = 0; i < 46; i++) { const p = pine(4 + r4() * 3, "#2e8b45"); G.add(at(p, (r4() - .5) * 90, 0, -22 - r4() * 50)); pines.push(p); }
@@ -160,7 +160,7 @@ export function build(studio, TL) {
   for (let i = 0; i < 12; i++) G.add(at(box(.12, .9, .12, "#ffffff"), -6 + i * 1.1, .45, -2.2)); G.add(at(box(13, .1, .08, "#ffffff"), .05, .7, -2.2));
 
   // ---------------- city and power plant
-  const C = mk("city");
+  const C = mk("city"); C.add(S.skin("asphalt", "#4b4f58", 600, 600, { y: .004, tile: 3 }));
   C.add(ground(600, 600, "#4b4f58"), at(ground(600, 6, "#3a3d44"), 0, .01, 2));
   for (let i = -10; i < 10; i++) C.add(at(ground(1.6, .2, "#f2d14b"), i * 4, .02, 2));
   const wcv = (lit) => { const c = document.createElement("canvas"); c.width = 128; c.height = 256; const x = c.getContext("2d"), r = rng(lit ? 2 : 1);
@@ -234,7 +234,7 @@ export function build(studio, TL) {
       flowers.forEach((f, i) => { f.rotation.z = (i % 2 ? -1 : 1) * 1.2 * k; f.children[1].material.color = col(["#ff6b8b", "#ffd23f", "#ff8c42", "#c77dff"][i], "#8a6a45", k); });
       trees.forEach((t) => t.userData.leaves.forEach((l) => { l.material.color = col("#4caf50", "#9a6a35", k2); l.scale.y = 1 - .3 * k2; }));
       pines.forEach((t, i) => (t.userData.leaves[0].material.color = col("#2e8b45", "#8b5a2b", ease(clamp(k2 * 1.6 - (i % 5) * .12)))));
-      grass.material.color = col("#6cc04a", "#b59a5a", k2); } };
+      grass.material.color = col("#6cc04a", "#b59a5a", k2); gTufts.material.color = col("#3f8a2e", "#8a6a3a", k2); } };
   SH.plant = { set: "city", light: "dusk",
     cam: (p) => camKeys(p, { pos: [2, 3, 14], look: [-10, 7, -26], roll: -2 }, { pos: [-2, 4, 6], look: [-12, 8, -26], roll: 2 }),
     act: (p, t) => { bldgs.forEach((b) => (b.material.emissiveIntensity = .8)); beacon.visible = (t % .6) < .3;

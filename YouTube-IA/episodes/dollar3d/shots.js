@@ -34,7 +34,7 @@ export function build(studio, TL) {
   const BILL = billTexture(), CASH = cashTexture(3);
 
   // ---------------- living room (day and night)
-  const RM = mk("room");
+  const RM = mk("room"); S.kit.room(RM);
   RM.add(ground(40, 40, "#c98f5a"), at(box(40, 12, .3, "#f1dfc0"), 0, 6, -3.2), at(cyl(2.2, 2.2, .04, "#d9534f", { outline: false }), 0, .02, -.6));
   RM.add(at(box(2.2, 1.6, .1, "#ffffff"), 1.2, 2.9, -3.0));
   const pane = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.3), new THREE.MeshBasicMaterial({ color: "#9fd3ff" })); RM.add(at(pane, 1.2, 2.9, -2.94));
@@ -57,7 +57,7 @@ export function build(studio, TL) {
   const rainRoom = flutter(RM, 120, BILL), throwRoom = flutter(RM, 30, BILL);
 
   // ---------------- street, cash mountain, school and hospital
-  const STR = mk("street");
+  const STR = mk("street"); S.kit.street(STR);
   STR.add(ground(800, 800, "#7cc46a"), at(ground(800, 8, "#4b4f58"), 0, .01, 3), at(box(800, .2, 3, "#c9c9c9", { outline: false }), 0, .1, -.4));
   for (let i = -30; i < 30; i++) STR.add(at(ground(2, .25, "#f2d14b"), i * 5, .02, 3));
   const r5 = rng(51), WIN = (() => { const c = document.createElement("canvas"); c.width = 128; c.height = 256; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, 128, 256);
@@ -79,7 +79,7 @@ export function build(studio, TL) {
   const rainStreet = flutter(STR, 90, BILL), throwStreet = flutter(STR, 60, BILL), sky2 = stars(500, 9); STR.add(sky2);
 
   // ---------------- store with price tags
-  const ST = mk("store");
+  const ST = mk("store"); S.kit.indoor(ST);
   ST.add(ground(40, 40, "#dcdcd6"), at(box(40, 12, .3, "#eef0e6"), 0, 6, -4.2));
   const r2 = rng(21), PROD = ["#e74c3c", "#f1c40f", "#3498db", "#9b59b6", "#2ecc71", "#ffffff"];
   for (const sx of [-3.2, 0, 3.2]) {

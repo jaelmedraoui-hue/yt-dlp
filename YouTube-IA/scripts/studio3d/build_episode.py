@@ -31,10 +31,10 @@ open(os.path.join(ep, "index.html"), "w").write(f"""<!doctype html>
 <html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
 <style>@font-face{{font-family:Inter;font-weight:900;src:url(assets/Inter-Black.otf)}}
 {"#cap,#chip,#btn,#count{display:none!important}" if STILL else ""}
-html,body{{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}}#root{{width:100%;height:100%;position:relative;overflow:hidden}}canvas{{display:block}}</style>
+html,body{{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}}#root{{width:100%;height:100%;position:relative;overflow:hidden}}canvas{{display:block}}#vig{{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 60% at 50% 45%,rgba(0,0,0,0) 55%,rgba(10,8,20,.42) 100%)}}</style>
 </head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{D}" data-width="1080" data-height="1920">
-  <canvas id="gl" class="clip" data-start="0" data-duration="{D}" data-track-index="0" width="1080" height="1920"></canvas>
+  <canvas id="gl" class="clip" data-start="0" data-duration="{D}" data-track-index="0" width="1080" height="1920"></canvas><div id="vig"></div>
   {AUDIO}
 </div>
 <script type="module">

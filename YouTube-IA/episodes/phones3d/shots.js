@@ -36,7 +36,7 @@ export function build(studio, TL) {
   const K1 = person({ hood: "#ff8c42", hat: "#3ddc97" }), K2 = person({ hood: "#c77dff", hat: "#ff6b8b" });
 
   // ---------------- bedroom / living room
-  const RM = mk("room");
+  const RM = mk("room"); S.kit.room(RM, { wall: "#dfe8f2" });
   RM.add(ground(40, 40, "#c98f5a"), at(box(40, 12, .3, "#dfe8f2"), 0, 6, -3.2), at(cyl(2.2, 2.2, .04, "#4a6db3", { outline: false }), 0, .02, -.4));
   RM.add(at(box(2.2, 1.6, .1, "#ffffff"), 2.2, 2.9, -3.0));
   const pane = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.3), new THREE.MeshBasicMaterial({ color: "#9fd3ff" })); RM.add(at(pane, 2.2, 2.9, -2.94));
@@ -59,7 +59,7 @@ export function build(studio, TL) {
   const poof = puffs(RM, 16, "#ffffff", .1), notifPop = puffs(RM, 14, "#8fd0ff", .06);
 
   // ---------------- street (day and night)
-  const STR = mk("street");
+  const STR = mk("street"); const lamps = S.kit.street(STR);
   STR.add(ground(800, 800, "#7cc46a"), at(ground(800, 8, "#4b4f58"), 0, .01, 3), at(box(800, .2, 3, "#c9c9c9", { outline: false }), 0, .1, -.4));
   for (let i = -30; i < 30; i++) STR.add(at(ground(2, .25, "#f2d14b"), i * 5, .02, 3));
   const r5 = rng(61), wall = (() => { const c = document.createElement("canvas"); c.width = 128; c.height = 256; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, 128, 256);
@@ -75,7 +75,7 @@ export function build(studio, TL) {
   const sky2 = stars(700, 5), moon = glow(8, "#eef2ff"); STR.add(sky2, at(moon, 40, 80, -300));
 
   // ---------------- office
-  const OF = mk("office");
+  const OF = mk("office"); S.kit.indoor(OF, { floor: "carpet", fc: "#b9c4d0", wall: "#eef1f5", wallZ: -3.45, tile: .8 });
   OF.add(ground(40, 40, "#b9c4d0"), at(box(40, 12, .3, "#eef1f5"), 0, 6, -3.6));
   const board = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.6), new THREE.MeshBasicMaterial({ map: textTexture(["MEETING", "5 MIN ONLY"], { w: 640, h: 320, size: 90 }) }));
   OF.add(at(board, 0, 3.6, -3.42));
@@ -83,7 +83,7 @@ export function build(studio, TL) {
   OF.add(at(cyl(.3, .35, .6, "#c8643c"), -5, .3, -2.8), at(ball(.6, "#3f9e5a"), -5, 1.0, -2.8));
 
   // ---------------- park
-  const PK = mk("park");
+  const PK = mk("park"); S.kit.park(PK, { avoid: [-4.5, 4.5, -3.5, 2] });
   PK.add(ground(800, 800, "#7cc46a"), at(ground(4, 400, "#e2c99a"), 0, .01, -100));
   [[-4, -4, 1], [4.5, -6, 2], [-8, -12, 3], [9, -14, 4], [0, -20, 5]].forEach(([x, z, s]) => PK.add(at(tree(s, 3), x, 0, z)));
   PK.add(at(box(.15, 3.0, .15, "#d9534f"), -2.6, 1.5, -2.4), at(box(.15, 3.0, .15, "#d9534f"), 2.6, 1.5, -2.4), at(box(5.4, .15, .15, "#d9534f"), 0, 3.0, -2.4));
@@ -141,7 +141,7 @@ export function build(studio, TL) {
       H(.6, -.6, { face: "joy", t, pose: { ar: [100, 160] }, look: [1, 0] }, fan); F(2.6, -.6, { face: "joy", t, pose: { ar: [100, 160] }, look: [-1, 0] }, fan); } };
   SH.stars = { set: "street", light: "night",
     cam: (p) => camKeys(p, { pos: [0, 1.6, 7], look: [0, 1.6, 0], roll: -1 }, { pos: [0, 1.2, 7.5], look: [0, 6, -20], roll: 2 }),
-    act: (p, t) => { sky2.visible = moon.visible = true; bldgs.forEach((b) => b.material.color.set("#4a5378"));
+    act: (p, t) => { sky2.visible = moon.visible = true; lamps.forEach((l) => l.userData.set(true)); bldgs.forEach((b) => b.material.color.set("#4a5378"));
       H(-.9, 0, { face: "happy", t, look: [.3, -1] }); F(.9, 0, { face: "joy", t, look: [-.3, -1] }); } };
   SH.buzz = { set: "room", light: "night",
     cam: (p) => camKeys(p, { pos: [-.4, 1.8, 2.6], look: [-.9, .9, -2.2], roll: -2 }, { pos: [-.6, 1.6, 1.6], look: [-.9, .85, -2.2], roll: 2 }),
@@ -171,6 +171,6 @@ export function build(studio, TL) {
     cards.forEach((c) => { c.group.visible = false; c.group.scale.setScalar(1); c.mesh.rotation.z = 0; });
     table.visible = false; phone.visible = true; phone.rotation.set(0, .3, 0); phone.position.set(-.9, .83, -2.2); screen.material.color.set("#3a3f55");
     lampNight(false); drawClock(7, 0); doorPivot.rotation.y = 0; sky2.visible = moon.visible = false; bldgs.forEach((b) => b.material.color.set(b.userData.c || (b.userData.c = "#" + b.material.color.getHexString())));
-    poof(-1); notifPop(-1); leaves(-1); v.act(p, t, c); } };
+    lamps.forEach((l) => l.userData.set(false)); poof(-1); notifPop(-1); leaves(-1); v.act(p, t, c); } };
   return { SHOTS, sets };
 }
