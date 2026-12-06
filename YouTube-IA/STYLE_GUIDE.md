@@ -46,3 +46,9 @@ Our pilot: 124 words, speech 35 s of 59 s (59 %). Next episodes: 135-145 words, 
 - Voice: Kokoro am_michael, speed 1.2 (validated). Other candidates: am_puck (lively), am_fenrir (deep), bm_george (British), af_heart (female).
 - Music: a quiet plucked arpeggio (I-vi-IV-V, 112 bpm) ducked about 55% under the voice.
 - An SFX hit on every on-screen action. A bed (rain, wind, sizzle) for weather shots.
+
+## Channel identity: Paperlight Tales
+- Original, emotionally engaging one-minute animated stories; cinematic 3D look with expressive original characters.
+- Narration: natural American English, one consistent narrator (Kokoro am_michael, 1.2×).
+- Every episode ends with a human, warm or surprising turn (the phone placed face down, the money given away), then a loop back to the first shot.
+- Recurring cast: the hero (blue beanie, orange hoodie) and the friend (yellow beanie, purple hoodie); coworkers and kids use the same drawing with other colours.

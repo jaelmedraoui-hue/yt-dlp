@@ -1,6 +1,7 @@
 """Assemble a HyperFrames + three.js project for a 3D episode.
 
-usage: python3 scripts/studio3d/build_episode.py episodes/<slug>3d output/<slug>/work/timeline.json [--test START [SECONDS]]
+usage: python3 scripts/studio3d/build_episode.py episodes/<slug>3d output/<slug>/work/timeline.json [--test START [SECONDS]] [--still]
+--still hides captions, chip, counter and button (for thumbnails: snapshot the _test folder).
 --test builds a silent M2 test project in <episode>_test/ covering START..START+SECONDS (default 5 s).
 The episode folder holds shots.js (export function build(studio, TL) -> {SHOTS, sets}).
 This copies three.js, studio3d.js, the Inter Black font and the mix, writes assets/timeline.js and index.html.
@@ -11,7 +12,7 @@ import json, os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 ep, tl_path = sys.argv[1], sys.argv[2]
 TL = json.load(open(tl_path))
-OFF, TEST = 0.0, "--test" in sys.argv
+OFF, TEST, STILL = 0.0, "--test" in sys.argv, "--still" in sys.argv
 if TEST:
     i = sys.argv.index("--test"); OFF = float(sys.argv[i + 1]); LEN = float(sys.argv[i + 2]) if len(sys.argv) > i + 2 else 5.0
     src = ep; ep = ep.rstrip("/") + "_test"; os.makedirs(ep, exist_ok=True); shutil.copy(os.path.join(src, "shots.js"), os.path.join(ep, "shots.js"))
@@ -29,6 +30,7 @@ AUDIO = "" if TEST else f'<audio id="mix" class="clip" data-start="0" data-durat
 open(os.path.join(ep, "index.html"), "w").write(f"""<!doctype html>
 <html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
 <style>@font-face{{font-family:Inter;font-weight:900;src:url(assets/Inter-Black.otf)}}
+{"#cap,#chip,#btn,#count{display:none!important}" if STILL else ""}
 html,body{{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}}#root{{width:100%;height:100%;position:relative;overflow:hidden}}canvas{{display:block}}</style>
 </head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{D}" data-width="1080" data-height="1920">

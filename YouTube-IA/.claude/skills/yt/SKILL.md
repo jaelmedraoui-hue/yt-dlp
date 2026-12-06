@@ -23,9 +23,14 @@ Read STYLE_GUIDE.md and PRODUCTION_PLAN.md once per session. Don't re-read engin
 - **M3 sound**: Kokoro voice (preset `models/voice_preset.json`), original procedural music, SFX, mix, two-pass loudnorm, word timings measured by sherpa-onnx (`scripts/align_words.py`).
 - **M4 pilot**: the 60 s episode, then the final check below.
 
-## 1. Script (STYLE_GUIDE.md)
+Workflow (Paperlight Tales guide): story → storyboard → narration → animation → sound and captions → quality control → final MP4 + publishing package.
+
+## 1. Story and script (STYLE_GUIDE.md)
+- Channel: **Paperlight Tales**: original, emotionally engaging one-minute stories (family, school, everyday moments, "what if" ideas). Hook → emotional build-up → turn → memorable ending.
 - 115-145 words in English, hook in 0-3 s, 6-9 beats, 12-16 lines. Aim for 135-145 words: the reference keeps narration on 96-99 % of the runtime.
 - Each line = one or two shots of 2-5 s. Time chip (SECOND 1, HOUR 3...) where time moves. End with payoff + call to action; the last shot mirrors the first so it loops.
+- Storyboard before code: write `output/<slug>/storyboard.md`, one row per shot: line, shot name, location (set), characters + emotion, camera move, light, SFX. Reuse existing sets, characters and lights first.
+- Voice direction: pick the mood per line (calm, suspense, joy) and add natural pauses with `pause={line: seconds}`; the engine measures the real audio duration.
 
 ## 2. Episode file (audio, timeline and the 2D version)
 Copy `episodes/water.py` to `episodes/<slug>.py` and replace `LINES` `(text, [(shot, share)], chip)`, `HILITE` (yellow words, with punctuation), the `sc_*` 2D scene functions and `SCENES = {shot: (fn, [(sfx, fraction)], bed)}`.
@@ -50,9 +55,19 @@ The console must say `captions: measured word timings (sherpa-onnx)`; if it says
 - `ffmpeg -nostats -i OUT -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I|Peak):"`
 - Target: 1080x1920, 30 fps, h264 + aac, ≤ 60 s, -14 LUFS ±1, true peak under -1 dBTP.
 - One contact sheet: `ffmpeg -y -loglevel error -i OUT -vf "fps=0.5,scale=200:-1,tile=10x3" -frames:v 1 sheet.png`
+- Review on the sheet: hands (attached, holding the prop), facial expressions match the line, motion and continuity across cuts (same clothes, props, time of day), sound levels, caption placement. Fix only the affected shots; re-render a short `--test` segment and splice it (`overlay=enable='between(t,A,B)'`) rather than the whole film.
+- Draft first: snapshots or a `-q draft` segment for checks, `-q delivery` only for the final render.
 
-## 5. Deliver
+## 5. Deliver and publishing package
 Send the MP4. Say which voice/speed was used and list anything estimated rather than measured. Do not publish.
+Write `output/<slug>/publish.md` (English, no false claims, nothing copied):
+- Title (≤ 60 characters, curiosity hook, no clickbait lie) and 2 alternates
+- Description (2-3 sentences + 3-5 hashtags, ends with #Shorts)
+- Thumbnail text (2-4 words) on a clean still (no captions/chip/button), eyes open, strong emotion:
+  `python3 scripts/studio3d/build_episode.py episodes/<slug>3d output/<slug>/work/timeline.json --test T 1 --still`,
+  `cd episodes/<slug>3d_test && npx hyperframes snapshot --at 0.85 --no-end -o <scratch>/still`, then
+  `python3 scripts/thumbnail.py <scratch>/still/frame-00-at-0.85s.png 0 "TEXT" output/<slug>/thumbnail.jpg`
+- Tags (10-15, comma separated) and a pinned comment that asks one question to the viewer
 
 ## Reference analysis
 `uv run -q scripts/dissect/dissect_sherpa.py <video> --depth quick --out dissections --threads 4` (Dissect with local sherpa-onnx instead of Whisper). Use only general techniques from it (pacing, camera, palette), never the content.
