@@ -30,7 +30,7 @@ Workflow (Paperlight Tales guide): story → storyboard → narration → animat
 - 115-145 words in English, hook in 0-3 s, 6-9 beats, 12-16 lines. Aim for 135-145 words: the reference keeps narration on 96-99 % of the runtime.
 - Each line = one or two shots of 2-5 s. Time chip (SECOND 1, HOUR 3...) where time moves. End with payoff + call to action; the last shot mirrors the first so it loops.
 - Storyboard before code: write `output/<slug>/storyboard.md`, one row per shot: line, shot name, location (set), characters + emotion, camera move, light, SFX. Reuse existing sets, characters and lights first.
-- Voice direction (never monotone): give every line a mood with `mood={line: "..."}` in `render()`: low, suspense, sad, whisper go down and softer; rise, joy, excited, big go up and louder (pitch + level, length unchanged). Shape an arc: rising hook, low build-up, whisper before the turn, big on the payoff, rise on the call to action. Add natural pauses with `pause={line: seconds}`.
+- Voice direction (never monotone): give every line a mood with `mood={line: "..."}` in `render()`: low, suspense, sad, whisper are slower and softer; rise, joy, excited, big are quicker or louder (Kokoro reads each line at its own pace; no pitch processing, so the voice stays natural). Shape an arc: rising hook, low build-up, whisper before the turn, big on the payoff, rise on the call to action. Add natural pauses with `pause={line: seconds}`.
 
 ## 2. Episode file (audio, timeline and the 2D version)
 Copy `episodes/water.py` to `episodes/<slug>.py` and replace `LINES` `(text, [(shot, share)], chip)`, `HILITE` (yellow words, with punctuation), the `sc_*` 2D scene functions and `SCENES = {shot: (fn, [(sfx, fraction)], bed)}`.
