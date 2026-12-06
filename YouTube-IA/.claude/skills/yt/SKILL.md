@@ -51,7 +51,7 @@ The console must say `captions: measured word timings (sherpa-onnx)`; if it says
    Check: captions (y≈1270-1370) never cover the eyes, the chip (y≈222) and the button (y≈488) clear the head, props don't hide the face, nothing important outside y 200-1450.
 4. `npx hyperframes render -o ../../output/<slug>/<slug>_3d.mp4 -q delivery -w 4` (run it in the background; about 10-25 min for 60 s on 4 cores).
 5. HyperFrames re-levels the audio (measured -12.1 LUFS on the pilot): put the master mix back:
-   `ffmpeg -y -i <slug>_3d.mp4 -i work/mix_norm.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart <slug>_3d_final.mp4`
+   `ffmpeg -y -i <slug>_3d.mp4 -i work/mix_norm.wav -map 0:v -map 1:a -c:v copy -af "alimiter=limit=0.7:level=disabled:attack=1" -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart <slug>_3d_final.mp4`
 
 ## 4. Final check (both versions)
 - `ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration -of compact OUT`
