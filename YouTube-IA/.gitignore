@@ -20,3 +20,4 @@ references/videos/
 # public repo: no frames or transcripts of third-party videos, no vendored reference project (the installer clones it)
 dissections/
 references/
+stickman/
