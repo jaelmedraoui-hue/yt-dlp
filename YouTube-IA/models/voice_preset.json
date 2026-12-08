@@ -1,0 +1,23 @@
+{
+ "voice": "am_michael",
+ "engine": "kokoro-onnx v1.0",
+ "moods": {
+  "sadness": {
+   "speed": 0.92,
+   "pause_s": 0.75
+  },
+  "suspense": {
+   "speed": 1.05,
+   "pause_s": 0.55
+  },
+  "warmth": {
+   "speed": 1.12,
+   "pause_s": 0.35
+  }
+ },
+ "default": {
+  "speed": 1.2,
+  "pause_s": 0.22,
+  "note": "validated narrator preset for /yt"
+ }
+}

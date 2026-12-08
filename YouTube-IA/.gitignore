@@ -1,0 +1,23 @@
+node_modules/
+.venv-*/
+__pycache__/
+models/*
+!models/voice_preset.json
+output/
+episodes/*/assets/
+episodes/*/index.html
+episodes/*_test/
+.hyperframes/
+renders/
+graphify-out/cache/
+references/videos/
+*.wav
+*.mp3
+*.mp4
+.env
+*.credentials*
+
+# public repo: no frames or transcripts of third-party videos, no vendored reference project (the installer clones it)
+dissections/
+references/
+stickman/
