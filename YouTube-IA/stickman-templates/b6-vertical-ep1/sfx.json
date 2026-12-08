@@ -1,0 +1,517 @@
+{
+ "music": [
+  [
+   "bgm-fluffing-a-duck.mp3",
+   0.0,
+   35.6,
+   0.07
+  ],
+  [
+   "bgm-investigations.mp3",
+   35.2,
+   45.4,
+   0.08
+  ],
+  [
+   "bgm-carefree.mp3",
+   48.6,
+   57.6,
+   0.075
+  ]
+ ],
+ "music_cuts": [],
+ "sfx": [
+  {
+   "time": 0.0,
+   "file": "audio/rubberduck-water-40/loop_water_01.ogg",
+   "gain": 0.25,
+   "seconds": 3.2
+  },
+  {
+   "time": 6.5,
+   "kind": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "time": 6.55,
+   "file": "audio/kenney-interface/maximize_006.ogg",
+   "gain": 0.6
+  },
+  {
+   "time": 7.05,
+   "file": "audio/record-scratch/160909__raccoonanimator__scratch-speed.wav",
+   "gain": 0.45,
+   "seconds": 0.8
+  },
+  {
+   "time": 7.94,
+   "file": "audio/kenney-jingles/jingles_HIT04.ogg",
+   "gain": 0.45
+  },
+  {
+   "time": 8.65,
+   "file": "audio/kenney-interface/tick_001.ogg",
+   "gain": 0.5
+  },
+  {
+   "time": 9.65,
+   "file": "audio/kenney-interface/tick_001.ogg",
+   "gain": 0.5
+  },
+  {
+   "time": 9.1,
+   "kind": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "time": 9.5,
+   "kind": "squeak",
+   "gain": 0.4
+  },
+  {
+   "time": 10.2,
+   "kind": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "time": 10.9,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_metal_01.ogg",
+   "gain": 0.45
+  },
+  {
+   "time": 11.7,
+   "kind": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "time": 12.0,
+   "file": "audio/kenney-interface/switch_002.ogg",
+   "gain": 0.6
+  },
+  {
+   "time": 12.5,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_metal_02.ogg",
+   "gain": 0.35
+  },
+  {
+   "time": 13.95,
+   "kind": "pop",
+   "gain": 0.5
+  },
+  {
+   "time": 15.9,
+   "kind": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "time": 16.05,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_01.ogg",
+   "gain": 0.35
+  },
+  {
+   "time": 16.205,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_02.ogg",
+   "gain": 0.35
+  },
+  {
+   "time": 16.36,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_01.ogg",
+   "gain": 0.35
+  },
+  {
+   "time": 16.515,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_02.ogg",
+   "gain": 0.35
+  },
+  {
+   "time": 16.67,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_01.ogg",
+   "gain": 0.35
+  },
+  {
+   "time": 16.825,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_02.ogg",
+   "gain": 0.35
+  },
+  {
+   "time": 16.98,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_01.ogg",
+   "gain": 0.35
+  },
+  {
+   "time": 17.135,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_02.ogg",
+   "gain": 0.35
+  },
+  {
+   "time": 17.29,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_01.ogg",
+   "gain": 0.35
+  },
+  {
+   "time": 17.445,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_02.ogg",
+   "gain": 0.35
+  },
+  {
+   "time": 17.6,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_01.ogg",
+   "gain": 0.35
+  },
+  {
+   "time": 17.755,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_02.ogg",
+   "gain": 0.35
+  },
+  {
+   "time": 17.91,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_01.ogg",
+   "gain": 0.35
+  },
+  {
+   "time": 18.065,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_02.ogg",
+   "gain": 0.35
+  },
+  {
+   "time": 18.22,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_01.ogg",
+   "gain": 0.35
+  },
+  {
+   "time": 18.375,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_02.ogg",
+   "gain": 0.35
+  },
+  {
+   "time": 19.0,
+   "kind": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "time": 19.96,
+   "kind": "crash",
+   "gain": 0.35
+  },
+  {
+   "time": 19.96,
+   "file": "audio/kenney-impact/impactBell_heavy_002.ogg",
+   "gain": 0.4
+  },
+  {
+   "time": 19.0,
+   "kind": "wind",
+   "gain": 0.35,
+   "seconds": 2.0
+  },
+  {
+   "time": 21.0,
+   "kind": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "time": 21.2,
+   "kind": "drain",
+   "gain": 0.55
+  },
+  {
+   "time": 22.6,
+   "kind": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "time": 23.3,
+   "file": "audio/kenney-jingles/jingles_HIT09.ogg",
+   "gain": 0.4
+  },
+  {
+   "time": 25.0,
+   "kind": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "time": 25.0,
+   "file": "audio/starninjas-crowd/crowd_shouting_0.ogg",
+   "gain": 0.3,
+   "seconds": 2.4
+  },
+  {
+   "time": 25.1,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_01.ogg",
+   "gain": 0.3
+  },
+  {
+   "time": 25.23,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_02.ogg",
+   "gain": 0.3
+  },
+  {
+   "time": 25.36,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_01.ogg",
+   "gain": 0.3
+  },
+  {
+   "time": 25.49,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_02.ogg",
+   "gain": 0.3
+  },
+  {
+   "time": 25.62,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_01.ogg",
+   "gain": 0.3
+  },
+  {
+   "time": 25.75,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_02.ogg",
+   "gain": 0.3
+  },
+  {
+   "time": 25.88,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_01.ogg",
+   "gain": 0.3
+  },
+  {
+   "time": 26.01,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_02.ogg",
+   "gain": 0.3
+  },
+  {
+   "time": 26.14,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_01.ogg",
+   "gain": 0.3
+  },
+  {
+   "time": 26.27,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_02.ogg",
+   "gain": 0.3
+  },
+  {
+   "time": 26.4,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_01.ogg",
+   "gain": 0.3
+  },
+  {
+   "time": 26.53,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_02.ogg",
+   "gain": 0.3
+  },
+  {
+   "time": 26.66,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_01.ogg",
+   "gain": 0.3
+  },
+  {
+   "time": 26.79,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_02.ogg",
+   "gain": 0.3
+  },
+  {
+   "time": 26.92,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_01.ogg",
+   "gain": 0.3
+  },
+  {
+   "time": 27.05,
+   "file": "audio/rubberduck-general-100-2/sfx100v2_footstep_02.ogg",
+   "gain": 0.3
+  },
+  {
+   "time": 27.3,
+   "kind": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "time": 27.6,
+   "kind": "ding",
+   "gain": 0.4
+  },
+  {
+   "time": 28.3,
+   "file": "audio/kenney-jingles/jingles_NES03.ogg",
+   "gain": 0.45
+  },
+  {
+   "time": 29.75,
+   "kind": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "time": 30.62,
+   "file": "audio/record-scratch/160909__raccoonanimator__scratch-speed.wav",
+   "gain": 0.45,
+   "seconds": 0.6
+  },
+  {
+   "time": 31.9,
+   "file": "audio/joedeshon-slide-whistle/79671__joedeshon__slide-whistle-down-01.wav",
+   "gain": 0.4
+  },
+  {
+   "time": 32.4,
+   "kind": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "time": 33.3,
+   "kind": "puff",
+   "gain": 0.5
+  },
+  {
+   "time": 35.3,
+   "kind": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "time": 36.2,
+   "kind": "pound",
+   "gain": 0.35
+  },
+  {
+   "time": 37.05,
+   "kind": "pound",
+   "gain": 0.35
+  },
+  {
+   "time": 37.9,
+   "kind": "pound",
+   "gain": 0.35
+  },
+  {
+   "time": 38.75,
+   "kind": "pound",
+   "gain": 0.35
+  },
+  {
+   "time": 39.6,
+   "kind": "pound",
+   "gain": 0.35
+  },
+  {
+   "time": 40.45,
+   "kind": "pound",
+   "gain": 0.35
+  },
+  {
+   "time": 41.3,
+   "kind": "pound",
+   "gain": 0.35
+  },
+  {
+   "time": 38.2,
+   "file": "audio/kenney-digital/phaserUp2.ogg",
+   "gain": 0.35
+  },
+  {
+   "time": 39.2,
+   "file": "audio/kenney-digital/highUp.ogg",
+   "gain": 0.3
+  },
+  {
+   "time": 42.7,
+   "kind": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "time": 42.8,
+   "file": "audio/kenney-interface/tick_002.ogg",
+   "gain": 0.55
+  },
+  {
+   "time": 43.55,
+   "file": "audio/kenney-interface/tick_002.ogg",
+   "gain": 0.55
+  },
+  {
+   "time": 44.3,
+   "file": "audio/kenney-interface/tick_002.ogg",
+   "gain": 0.55
+  },
+  {
+   "time": 45.05,
+   "file": "audio/kenney-interface/tick_002.ogg",
+   "gain": 0.55
+  },
+  {
+   "time": 45.8,
+   "file": "audio/kenney-interface/tick_002.ogg",
+   "gain": 0.55
+  },
+  {
+   "time": 44.5,
+   "file": "audio/kenney-impact/impactBell_heavy_000.ogg",
+   "gain": 0.3
+  },
+  {
+   "time": 46.0,
+   "file": "audio/kenney-impact/impactBell_heavy_000.ogg",
+   "gain": 0.35
+  },
+  {
+   "time": 47.2,
+   "kind": "drip",
+   "gain": 0.7
+  },
+  {
+   "time": 48.6,
+   "file": "audio/kenney-jingles/jingles_HIT13.ogg",
+   "gain": 0.5
+  },
+  {
+   "time": 48.7,
+   "file": "audio/rubberduck-water-40/splash_05.ogg",
+   "gain": 0.5
+  },
+  {
+   "time": 50.0,
+   "file": "audio/rubberduck-water-40/loop_rain.ogg",
+   "gain": 0.3,
+   "seconds": 1.6
+  },
+  {
+   "time": 50.0,
+   "file": "audio/expl0it3r-applause/applause-clapping-church-crowd-immersive.wav",
+   "gain": 0.25,
+   "seconds": 1.6
+  },
+  {
+   "time": 50.7,
+   "file": "audio/rubberduck-water-40/splash_02.ogg",
+   "gain": 0.5
+  },
+  {
+   "time": 51.4,
+   "file": "audio/rubberduck-water-40/splash_07.ogg",
+   "gain": 0.5
+  },
+  {
+   "time": 51.6,
+   "kind": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "time": 52.6,
+   "file": "audio/owlish-home-202/Drink/Drink_05.wav",
+   "gain": 0.5
+  },
+  {
+   "time": 53.7,
+   "kind": "pop",
+   "gain": 0.45
+  },
+  {
+   "time": 54.3,
+   "kind": "pop",
+   "gain": 0.45
+  },
+  {
+   "time": 54.55,
+   "file": "audio/kenney-jingles/jingles_HIT05.ogg",
+   "gain": 0.35
+  },
+  {
+   "time": 54.9,
+   "kind": "pop",
+   "gain": 0.45
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+#!/bin/sh
+# B6_PYTHON wrapper: keeps __pycache__ out of the project (the resource audit rejects it)
+export PYTHONPYCACHEPREFIX="${TMPDIR:-/tmp}/b6-pyc"
+exec python3 -B "$@"
